@@ -12,9 +12,7 @@
   const path = location.pathname;
   const isProjectPages = location.hostname.endsWith('.github.io');
   const base = isProjectPages ? '/' + path.split('/')[1] + '/' : '/';
-  const sitePath = path.slice(base.length);
-  const target = /^bolyn(?:\/|$)/.test(sitePath) ? 'bolyn/forms/' : 'ayaz/';
-  const destination = new URL(location.protocol === 'file:' ? 'ayaz/' : base + target, location.href);
+  const destination = new URL(location.protocol === 'file:' ? 'ayaz/' : base + 'ayaz/', location.href);
   if (destination.pathname !== path) location.replace(destination.href);
 </script>
 
