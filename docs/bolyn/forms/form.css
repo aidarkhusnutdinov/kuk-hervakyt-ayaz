@@ -191,6 +191,16 @@ legend {
 .plus::after { transform: rotate(90deg); }
 .own[open] .plus::after { display: none; }
 
+.follow-up {
+  margin: .45rem 0 .65rem;
+  padding-inline-start: .7rem;
+  border-inline-start: 2px solid var(--rule);
+}
+
+.follow-up p { margin: 0; }
+
+.follow-up .hint { margin-top: .2rem; }
+
 .participant {
   max-width: 24rem;
   margin-bottom: 2rem;
