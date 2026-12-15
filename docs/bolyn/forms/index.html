@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#fdf7fa">
   <title>болын · очрашудан соң</title>
-  <link rel="stylesheet" href="./form.css?v=2">
+  <link rel="stylesheet" href="./form.css?v=3">
 </head>
 <body>
   <header class="cover">
@@ -32,14 +32,18 @@
         <fieldset>
           <legend>ничек бар шулай үзеңне күрсәтергә, яшермәскә, хаталанырга…</legend>
           <div class="answers">
-            <label class="answer"><input type="radio" name="safety" value="куркыныч иде"><span>куркыныч иде</span></label>
+            <label class="answer"><input type="radio" name="safety" value="куркыныч иде" data-follow-up><span>куркыныч иде</span></label>
             <label class="answer"><input type="radio" name="safety" value="куркыныч түгел иде"><span>куркыныч түгел иде</span></label>
-            <label class="answer"><input type="radio" name="safety" value="уртача, йөз процент имин түгел"><span>уртача, йөз процент имин түгел</span></label>
-            <label class="answer"><input type="radio" name="safety" value="чагыштырмача имин"><span>чагыштырмача имин</span></label>
+            <label class="answer"><input type="radio" name="safety" value="уртача, йөз процент имин түгел" data-follow-up><span>уртача, йөз процент имин түгел</span></label>
+            <label class="answer"><input type="radio" name="safety" value="чагыштырмача имин" data-follow-up><span>чагыштырмача имин</span></label>
           </div>
           <details class="own">
             <summary><span class="plus" aria-hidden="true"></span>үз җавабымны өстәү</summary>
             <label class="visually-hidden" for="safety-own">үз җавабым: ничек бар шулай үзеңне күрсәтергә, яшермәскә, хаталанырга…</label>
+            <div class="follow-up" id="safety-follow-up" hidden>
+              <p>ничек уйлыйсың, сәбәбе нидә?</p>
+              <p class="hint">үзеңне иркен һәм имин хис итәргә нәрсә комачаулады?</p>
+            </div>
             <textarea id="safety-own" name="safety-own" rows="3" maxlength="3000"></textarea>
           </details>
         </fieldset>
@@ -47,12 +51,16 @@
           <legend>башкаларның хөрмәт белән каравын…</legend>
           <div class="answers">
             <label class="answer"><input type="radio" name="respect" value="тойдым"><span>тойдым</span></label>
-            <label class="answer"><input type="radio" name="respect" value="тоймадым"><span>тоймадым</span></label>
-            <label class="answer"><input type="radio" name="respect" value="анык тоймадым, әмма хөрмәтсезлек тә юк иде"><span>анык тоймадым, әмма хөрмәтсезлек тә юк иде</span></label>
+            <label class="answer"><input type="radio" name="respect" value="тоймадым" data-follow-up><span>тоймадым</span></label>
+            <label class="answer"><input type="radio" name="respect" value="анык тоймадым, әмма хөрмәтсезлек тә юк иде" data-follow-up><span>анык тоймадым, әмма хөрмәтсезлек тә юк иде</span></label>
           </div>
           <details class="own">
             <summary><span class="plus" aria-hidden="true"></span>үз җавабымны өстәү</summary>
             <label class="visually-hidden" for="respect-own">үз җавабым: башкаларның хөрмәт белән каравын…</label>
+            <div class="follow-up" id="respect-follow-up" hidden>
+              <p>ничек уйлыйсың, сәбәбе нидә?</p>
+              <p class="hint">башкаларның сиңа хөрмәт белән каравын тояр өчен нәрсә җитмәде?</p>
+            </div>
             <textarea id="respect-own" name="respect-own" rows="3" maxlength="3000"></textarea>
           </details>
         </fieldset>
@@ -63,11 +71,15 @@
           <legend>сине тыңлауларын, ишетүләрен, аңларга тырышуларын, әйткәннәреңә җитди карауларын тойдыңмы?</legend>
           <div class="answers">
             <label class="answer"><input type="radio" name="being-seen" value="әйе"><span>әйе</span></label>
-            <label class="answer"><input type="radio" name="being-seen" value="юк"><span>юк</span></label>
+            <label class="answer"><input type="radio" name="being-seen" value="юк" data-follow-up><span>юк</span></label>
           </div>
           <details class="own">
             <summary><span class="plus" aria-hidden="true"></span>үз җавабымны өстәү</summary>
             <label class="visually-hidden" for="being-seen-own">үз җавабым: сине тыңлауларын, ишетүләрен, аңларга тырышуларын, әйткәннәреңә җитди карауларын тойдыңмы?</label>
+            <div class="follow-up" id="being-seen-follow-up" hidden>
+              <p>ничек уйлыйсың, сәбәбе нидә?</p>
+              <p class="hint">кайсы мизгелдә сине тыңламыйлар, ишетмиләр яки аңларга тырышмыйлар кебек тоелды?</p>
+            </div>
             <textarea id="being-seen-own" name="being-seen-own" rows="3" maxlength="3000"></textarea>
           </details>
         </fieldset>
@@ -78,11 +90,15 @@
           <legend>башкаларга карата кызыксыну хисе уяндымы, аралашуны дәвам итәсе киләме?</legend>
           <div class="answers">
             <label class="answer"><input type="radio" name="closeness" value="әйе"><span>әйе</span></label>
-            <label class="answer"><input type="radio" name="closeness" value="әлегә юк"><span>әлегә юк</span></label>
+            <label class="answer"><input type="radio" name="closeness" value="әлегә юк" data-follow-up><span>әлегә юк</span></label>
           </div>
           <details class="own">
             <summary><span class="plus" aria-hidden="true"></span>үз җавабымны өстәү</summary>
             <label class="visually-hidden" for="closeness-own">үз җавабым: башкаларга карата кызыксыну хисе уяндымы, аралашуны дәвам итәсе киләме?</label>
+            <div class="follow-up" id="closeness-follow-up" hidden>
+              <p>ничек уйлыйсың, сәбәбе нидә?</p>
+              <p class="hint">аралашуны дәвам итү теләгеңә нәрсә тәэсир итте?</p>
+            </div>
             <textarea id="closeness-own" name="closeness-own" rows="3" maxlength="3000"></textarea>
           </details>
         </fieldset>
@@ -93,11 +109,15 @@
           <legend>үзеңә сөйләшергә/сөйләшмәскә, көләргә, хаталанырга, башка төрле булырга рөхсәт итү уңайлымы?</legend>
           <div class="answers">
             <label class="answer"><input type="radio" name="freedom" value="әйе, шактый"><span>әйе, шактый</span></label>
-            <label class="answer"><input type="radio" name="freedom" value="юк, җайсызрак"><span>юк, җайсызрак</span></label>
+            <label class="answer"><input type="radio" name="freedom" value="юк, җайсызрак" data-follow-up><span>юк, җайсызрак</span></label>
           </div>
           <details class="own">
             <summary><span class="plus" aria-hidden="true"></span>үз җавабымны өстәү</summary>
             <label class="visually-hidden" for="freedom-own">үз җавабым: үзеңә сөйләшергә/сөйләшмәскә, көләргә, хаталанырга, башка төрле булырга рөхсәт итү уңайлымы?</label>
+            <div class="follow-up" id="freedom-follow-up" hidden>
+              <p>ничек уйлыйсың, сәбәбе нидә?</p>
+              <p class="hint">кайсы мизгелдә үзеңне җайсыз хис иттең? моңа нәрсә сәбәп булды?</p>
+            </div>
             <textarea id="freedom-own" name="freedom-own" rows="3" maxlength="3000"></textarea>
           </details>
         </fieldset>
@@ -127,6 +147,6 @@
       </footer>
     </form>
   </main>
-  <script src="./form.js?v=2" defer></script>
+  <script src="./form.js?v=3" defer></script>
 </body>
 </html>
