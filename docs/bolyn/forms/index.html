@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fdf7fa">
+  <title>болын · очрашудан соң</title>
+  <link rel="stylesheet" href="./form.css">
+</head>
+<body>
+  <header class="cover">
+    <div class="cover-inner">
+      <h1>сәлам</h1>
+      <p>узган очрашу турында берничә сорауга җавап бирергә чакырам 🙂</p>
+      <p>киләчәктә болында тагын да рәхәтрәк булуына синең җавапларың бик булышыр.</p>
+      <a class="start" href="#questions">сорауларга <span aria-hidden="true">↓</span></a>
+      <span class="wordmark">болын</span>
+    </div>
+  </header>
+
+  <main id="questions" class="questionnaire">
+    <form name="bolyn-feedback" method="post" action="https://milausha.netlify.app/bolyn/forms/thanks/" aria-label="болын · очрашудан соң">
+      <input type="hidden" name="form-name" value="bolyn-feedback">
+      <p hidden><label>Бу юлны буш калдыр <input name="nickname" tabindex="-1" autocomplete="off"></label></p>
+      <section class="topic" aria-labelledby="safety-topic">
+        <h2 id="safety-topic">иминлек</h2>
+        <fieldset>
+          <legend>ничек бар шулай үзеңне күрсәтергә, яшермәскә, хаталанырга…</legend>
+          <div class="answers">
+            <label class="answer"><input type="radio" name="safety" value="куркыныч иде"><span>куркыныч иде</span></label>
+            <label class="answer"><input type="radio" name="safety" value="куркыныч түгел иде"><span>куркыныч түгел иде</span></label>
+            <label class="answer"><input type="radio" name="safety" value="уртача, йөз процент имин түгел"><span>уртача, йөз процент имин түгел</span></label>
+            <label class="answer"><input type="radio" name="safety" value="чагыштырмача имин"><span>чагыштырмача имин</span></label>
+          </div>
+          <details class="own">
+            <summary><span class="plus" aria-hidden="true"></span>үз җавабымны өстәү</summary>
+            <label class="visually-hidden" for="safety-own">үз җавабым: ничек бар шулай үзеңне күрсәтергә, яшермәскә, хаталанырга…</label>
+            <textarea id="safety-own" name="safety-own" rows="3" maxlength="3000"></textarea>
+          </details>
+        </fieldset>
+        <fieldset>
+          <legend>башкаларның хөрмәт белән каравын…</legend>
+          <div class="answers">
+            <label class="answer"><input type="radio" name="respect" value="тойдым"><span>тойдым</span></label>
+            <label class="answer"><input type="radio" name="respect" value="тоймадым"><span>тоймадым</span></label>
+            <label class="answer"><input type="radio" name="respect" value="анык тоймадым, әмма хөрмәтсезлек тә юк иде"><span>анык тоймадым, әмма хөрмәтсезлек тә юк иде</span></label>
+          </div>
+          <details class="own">
+            <summary><span class="plus" aria-hidden="true"></span>үз җавабымны өстәү</summary>
+            <label class="visually-hidden" for="respect-own">үз җавабым: башкаларның хөрмәт белән каравын…</label>
+            <textarea id="respect-own" name="respect-own" rows="3" maxlength="3000"></textarea>
+          </details>
+        </fieldset>
+      </section>
+      <section class="topic" aria-labelledby="being-seen-topic">
+        <h2 id="being-seen-topic">әһәмият, сине күрүләре</h2>
+        <fieldset>
+          <legend>сине тыңлауларын, ишетүләрен, аңларга тырышуларын, әйткәннәреңә җитди карауларын тойдыңмы?</legend>
+          <div class="answers">
+            <label class="answer"><input type="radio" name="being-seen" value="әйе"><span>әйе</span></label>
+            <label class="answer"><input type="radio" name="being-seen" value="юк"><span>юк</span></label>
+          </div>
+          <details class="own">
+            <summary><span class="plus" aria-hidden="true"></span>үз җавабымны өстәү</summary>
+            <label class="visually-hidden" for="being-seen-own">үз җавабым: сине тыңлауларын, ишетүләрен, аңларга тырышуларын, әйткәннәреңә җитди карауларын тойдыңмы?</label>
+            <textarea id="being-seen-own" name="being-seen-own" rows="3" maxlength="3000"></textarea>
+          </details>
+        </fieldset>
+      </section>
+      <section class="topic" aria-labelledby="closeness-topic">
+        <h2 id="closeness-topic">якынлык</h2>
+        <fieldset>
+          <legend>башкаларга карата кызыксыну хисе уяндымы, аралашуны дәвам итәсе киләме?</legend>
+          <div class="answers">
+            <label class="answer"><input type="radio" name="closeness" value="әйе"><span>әйе</span></label>
+            <label class="answer"><input type="radio" name="closeness" value="әлегә юк"><span>әлегә юк</span></label>
+          </div>
+          <details class="own">
+            <summary><span class="plus" aria-hidden="true"></span>үз җавабымны өстәү</summary>
+            <label class="visually-hidden" for="closeness-own">үз җавабым: башкаларга карата кызыксыну хисе уяндымы, аралашуны дәвам итәсе киләме?</label>
+            <textarea id="closeness-own" name="closeness-own" rows="3" maxlength="3000"></textarea>
+          </details>
+        </fieldset>
+      </section>
+      <section class="topic" aria-labelledby="freedom-topic">
+        <h2 id="freedom-topic">ирек хисе</h2>
+        <fieldset>
+          <legend>үзеңә сөйләшергә/сөйләшмәскә, көләргә, хаталанырга, башка төрле булырга рөхсәт итү уңайлымы?</legend>
+          <div class="answers">
+            <label class="answer"><input type="radio" name="freedom" value="әйе, шактый"><span>әйе, шактый</span></label>
+            <label class="answer"><input type="radio" name="freedom" value="юк, җайсызрак"><span>юк, җайсызрак</span></label>
+          </div>
+          <details class="own">
+            <summary><span class="plus" aria-hidden="true"></span>үз җавабымны өстәү</summary>
+            <label class="visually-hidden" for="freedom-own">үз җавабым: үзеңә сөйләшергә/сөйләшмәскә, көләргә, хаталанырга, башка төрле булырга рөхсәт итү уңайлымы?</label>
+            <textarea id="freedom-own" name="freedom-own" rows="3" maxlength="3000"></textarea>
+          </details>
+        </fieldset>
+      </section>
+      <section class="topic" aria-labelledby="joy-topic">
+        <h2 id="joy-topic">терелек, шатлык</h2>
+        <fieldset aria-describedby="joy-hint">
+          <legend>очрашудан соң/очрашу барышында кайсыдыр барлыкка килдеме?</legend>
+          <p class="hint" id="joy-hint">берничә вариантны сайлап була</p>
+          <div class="answers">
+            <label class="answer"><input type="checkbox" name="joy-interest" value="кызыксыну"><span>кызыксыну</span></label>
+            <label class="answer"><input type="checkbox" name="joy-happiness" value="шатлык"><span>шатлык</span></label>
+            <label class="answer"><input type="checkbox" name="joy-inspiration" value="илһам"><span>илһам</span></label>
+            <label class="answer"><input type="checkbox" name="joy-return" value="тагын килергә теләү"><span>тагын килергә теләү</span></label>
+          </div>
+          <details class="own">
+            <summary><span class="plus" aria-hidden="true"></span>үз җавабымны өстәү</summary>
+            <label class="visually-hidden" for="joy-own">үз җавабым: очрашудан соң/очрашу барышында кайсыдыр барлыкка килдеме?</label>
+            <textarea id="joy-own" name="joy-own" rows="3" maxlength="3000"></textarea>
+          </details>
+        </fieldset>
+      </section>
+      <footer class="form-footer">
+        <p class="farewell">рәхмәт сиңа<br>бик матур көн телим!</p>
+        <button type="submit">җавапларны җибәрү</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </footer>
+    </form>
+  </main>
+  <script src="./form.js" defer></script>
+</body>
+</html>
