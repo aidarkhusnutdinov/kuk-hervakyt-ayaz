@@ -191,18 +191,33 @@ legend {
 .plus::after { transform: rotate(90deg); }
 .own[open] .plus::after { display: none; }
 
+.participant {
+  max-width: 24rem;
+  margin-bottom: 2rem;
+}
+
+.participant label {
+  display: block;
+  margin-bottom: .35rem;
+  font-size: 1.125rem;
+}
+
+.participant input { min-height: 2.75rem; }
+
+.participant input,
 textarea {
   display: block;
   width: 100%;
   margin: .4rem 0 .25rem;
   padding: .7rem .8rem;
-  resize: vertical;
   border: 1px solid #aa879e;
   border-radius: .55rem;
   color: var(--ink);
   background: #fffafd;
   font: inherit;
 }
+
+textarea { resize: vertical; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 

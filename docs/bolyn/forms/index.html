@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#fdf7fa">
   <title>болын · очрашудан соң</title>
-  <link rel="stylesheet" href="./form.css">
+  <link rel="stylesheet" href="./form.css?v=2">
 </head>
 <body>
   <header class="cover">
@@ -23,6 +23,10 @@
     <form name="bolyn-feedback" method="post" action="https://milausha.netlify.app/bolyn/forms/thanks/" aria-label="болын · очрашудан соң">
       <input type="hidden" name="form-name" value="bolyn-feedback">
       <p hidden><label>Бу юлны буш калдыр <input name="nickname" tabindex="-1" autocomplete="off"></label></p>
+      <div class="participant">
+        <label for="participant-name">исемең</label>
+        <input id="participant-name" name="participant-name" type="text" autocomplete="given-name" maxlength="120">
+      </div>
       <section class="topic" aria-labelledby="safety-topic">
         <h2 id="safety-topic">иминлек</h2>
         <fieldset>
@@ -123,6 +127,6 @@
       </footer>
     </form>
   </main>
-  <script src="./form.js" defer></script>
+  <script src="./form.js?v=2" defer></script>
 </body>
 </html>

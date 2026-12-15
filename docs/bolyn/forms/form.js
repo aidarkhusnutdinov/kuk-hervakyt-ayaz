@@ -18,7 +18,7 @@ form.addEventListener('submit', async (event) => {
 
   const data = new FormData(form);
   const hasAnswer = Array.from(data).some(([name, value]) =>
-    name !== 'form-name' && name !== 'nickname' && value.trim()
+    !['form-name', 'nickname', 'participant-name'].includes(name) && value.trim()
   );
   if (!hasAnswer) {
     status.textContent = 'Зинһар, кимендә бер сорауга җавап бир.';
