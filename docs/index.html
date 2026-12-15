@@ -5,19 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ultramilausha — Күк һәрвакыт аяз</title>
 
-<!-- Пока в корне сайта ничего нет, отсюда перебрасывает на игру.
-     Когда появится настоящий сайт поэтессы, он заменит собой этот файл,
-     а игра останется по адресу /ayaz/ и ссылки не протухнут.
-
-     Редирект сделан страницей, а не настройкой сервера, — чтобы работал
-     на любом хостинге одинаково и не зависел от .htaccess и панели.
-
-     Путь относительный (ayaz/, а не /ayaz/) нарочно: на своём домене сайт
-     лежит в корне, а на GitHub Pages — в подпапке репозитория. Абсолютный
-     путь в подпапке приводит в никуда, относительный верен в обоих местах. -->
-<meta http-equiv="refresh" content="0; url=ayaz/">
-<link rel="canonical" href="ayaz/">
-<script>location.replace('ayaz/');</script>
+<link rel="canonical" href="https://ultramilausha.tatar/ayaz/">
+<script>
+  // Timeweb serves this file for missing paths. Resolve redirects from the
+  // site root so a missing URL cannot grow by another directory on each load.
+  const path = location.pathname;
+  const isProjectPages = location.hostname.endsWith('.github.io');
+  const base = isProjectPages ? '/' + path.split('/')[1] + '/' : '/';
+  const sitePath = path.slice(base.length);
+  const target = /^bolyn(?:\/|$)/.test(sitePath) ? 'bolyn/forms/' : 'ayaz/';
+  const destination = new URL(location.protocol === 'file:' ? 'ayaz/' : base + target, location.href);
+  if (destination.pathname !== path) location.replace(destination.href);
+</script>
 
 <style>
   body {
@@ -35,6 +34,6 @@
 </style>
 </head>
 <body>
-  <p><a href="ayaz/">Күк һәрвакыт аяз</a></p>
+  <p><a href="https://ultramilausha.tatar/ayaz/">Күк һәрвакыт аяз</a></p>
 </body>
 </html>
