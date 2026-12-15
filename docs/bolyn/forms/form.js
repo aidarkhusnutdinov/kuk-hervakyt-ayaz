@@ -8,28 +8,6 @@ const form = document.forms.namedItem('bolyn-feedback');
 const status = form.querySelector('.status');
 const submit = form.querySelector('button[type="submit"]');
 
-for (const prompt of form.querySelectorAll('.follow-up')) {
-  const question = prompt.closest('fieldset');
-  const details = prompt.closest('details');
-  const answer = details.querySelector('textarea');
-
-  const updateFollowUp = () => {
-    const show = Boolean(question.querySelector('[data-follow-up]:checked'));
-    prompt.hidden = !show;
-    if (show) {
-      answer.setAttribute('aria-describedby', prompt.id);
-      details.open = true;
-    } else {
-      answer.removeAttribute('aria-describedby');
-    }
-  };
-
-  question.addEventListener('change', (event) => {
-    if (event.target.type === 'radio') updateFollowUp();
-  });
-  updateFollowUp();
-}
-
 form.addEventListener('input', () => {
   status.textContent = '';
 });
