@@ -3,8 +3,8 @@
   "portrait": {"file": "portrait.webp", "width": 1440, "height": 960},
   "email": null,
   "social": [
-    {"label": "Telegram", "url": "https://t.me/kahkahalar"},
-    {"label": "Instagram", "url": "https://www.instagram.com/ultramilausha/"}
+    {"label": "Telegram", "icon": "telegram.svg", "url": "https://t.me/kahkahalar"},
+    {"label": "Instagram", "icon": "instagram.svg", "url": "https://www.instagram.com/ultramilausha/"}
   ],
   "featured": {
     "song": {

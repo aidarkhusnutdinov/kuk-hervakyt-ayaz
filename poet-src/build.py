@@ -51,6 +51,15 @@ def nav_link(url, label, active=False, **attributes):
     return f'<a href="{escape(url)}"{attrs}>{escape(label)}</a>'
 
 
+def contact_link(contact):
+    label = contact['label']
+    if not contact.get('icon'):
+        return nav_link(contact['url'], label)
+    return f'''<a class="social-link" href="{escape(contact['url'])}" aria-label="{escape(label)}" title="{escape(label)}">
+    <img src="{escape(asset(contact['icon']))}" alt="" width="20" height="20">
+  </a>'''
+
+
 def versions(work, lang):
     return [version for version in work['versions'] if version['lang'] == lang]
 
@@ -92,7 +101,7 @@ def layout(lang, page, title, main):
     social = list(SITE['social'])
     if SITE['email']:
         social.insert(0, {'url': 'mailto:' + SITE['email'], 'label': SITE['email']})
-    contact_links = ''.join(nav_link(link['url'], link['label']) for link in social)
+    contact_links = ''.join(contact_link(link) for link in social)
     contact_links += nav_link('/ayaz/', l['game'])
     description = l['bio'] if page == 'bio' else f"{l['name']}. {l['role']}. {l['poems']}."
     site_title = f"{l['name']} — {l['role']}" if page == 'home' else f"{title} — {l['name']}"
@@ -118,7 +127,10 @@ def layout(lang, page, title, main):
 <a class="skip" href="#main">{escape(l['skip'])}</a>
 <header class="masthead">
   <div class="frame masthead-inner">
-    {nav_link(href(lang), l['name'], page == 'home', class_='wordmark')}
+    <a class="wordmark" href="{href(lang)}"{' aria-current="page"' if page == 'home' else ''}>
+      <span>{escape(l['name'])}</span>
+      <small>{escape(l['role'])}</small>
+    </a>
     <nav class="sections" aria-label="{escape(l['navigation'])}">{menu}</nav>
     <nav class="languages" aria-label="{escape(l['languages'])}">{language_links}</nav>
   </div>
@@ -165,8 +177,7 @@ def featured(lang):
         entries.append(media_link(entry['url'], l[key], entry['title'], action, artwork, entry['credit']))
     if not entries:
         return ''
-    return f'''<section class="media-section" aria-labelledby="featured-heading">
-  <h2 id="featured-heading">{escape(l['featured'])}</h2>
+    return f'''<section class="media-section" aria-label="{escape(l['featured'])}">
   <ul class="media-list">{"".join(entries)}</ul>
 </section>'''
 
@@ -185,12 +196,8 @@ def home(lang):
     heading = portrait_image(lang, primary=True) or escape(l['name'])
     return f'''<section class="cover">
   <h1 class="cover-title">{heading}</h1>
-  <div class="cover-caption">
-    <p>{escape(l['role'])}</p>
-    {nav_link(href(lang, 'poems'), l['read'], class_='read-link')}
-  </div>
+  {featured(lang)}
 </section>
-{featured(lang)}
 '''
 
 

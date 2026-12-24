@@ -33,6 +33,7 @@
 body {
   display: flex;
   min-height: 100vh;
+  min-height: 100svh;
   flex-direction: column;
   margin: 0;
   background: var(--paper);
@@ -97,9 +98,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .media-link::before, .poem + .poem::before, .footer::before { top: 0; }
 
 .wordmark {
+  display: grid;
+  gap: .14rem;
   justify-self: start;
   font: 530 clamp(.9rem, 1.55vw, 1.18rem)/1.2 var(--serif);
   white-space: nowrap;
+}
+
+.wordmark small {
+  color: var(--muted);
+  font: 450 .69rem/1.2 var(--sans);
 }
 
 .sections, .languages {
@@ -142,65 +150,27 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .cover {
   position: relative;
-  padding-block: clamp(1.5rem, 4.5vw, 3.8rem) clamp(1.5rem, 4vw, 3.65rem);
-}
-
-.cover-title {
-  max-width: 41rem;
-  margin-inline: auto;
-}
-
-.cover-caption {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .65rem 1rem;
-  margin-top: clamp(1.5rem, 4vw, 3.6rem);
+  column-gap: clamp(1.7rem, 5vw, 5rem);
+  row-gap: .9rem;
+  padding-block: clamp(1.1rem, 4vw, 3.25rem);
 }
 
-.cover-caption p { font-size: clamp(1.04rem, 2vw, 1.4rem); }
+.cover-title .portrait {
+  width: auto;
+  max-width: 100%;
+  max-height: max(12rem, calc(100svh - 15rem));
+}
 
 .cover::after {
   inset-inline: -.15rem;
-  height: clamp(12px, 1.8vw, 24px);
+  height: clamp(8px, 1.3vw, 16px);
   opacity: 1;
 }
 
-.read-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.1rem;
-  min-height: 2.8rem;
-  padding: .4rem .8rem .5rem;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: .86rem;
-  font-weight: 610;
-}
-
-.read-link::after { content: "↗" / ""; font-size: 1.04rem; }
-.read-link:hover { background: #3a3a3a; }
-.read-link:focus-visible { outline-color: var(--ink); }
-
-.media-section {
-  display: grid;
-  grid-template-columns: minmax(7.5rem, .42fr) minmax(0, 1.58fr);
-  align-items: start;
-  gap: clamp(1rem, 4vw, 4rem);
-  padding-block: clamp(1.7rem, 3.9vw, 3.3rem) clamp(2.8rem, 6vw, 5.2rem);
-}
-
-.media-section h2 {
-  font-size: clamp(1.43rem, 2.7vw, 2.2rem);
-  line-height: 1.15;
-  letter-spacing: -.03em;
-}
-
 .media-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 3vw, 2.6rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -212,8 +182,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(.55rem, 1.7vw, 1.1rem);
-  min-height: 5.8rem;
-  padding-top: .6rem;
+  min-height: clamp(4.3rem, 8vw, 6.8rem);
+  padding-block: .65rem .35rem;
 }
 
 .media-link::before { height: 6px; opacity: .65; }
@@ -363,16 +333,27 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: .6rem 2rem;
+  align-items: center;
+  gap: .15rem 1rem;
   padding-block: 1.65rem 2rem;
   color: var(--muted);
   font-size: .88rem;
 }
 
 .footer p { font-weight: 650; }
-.footer div { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
-.footer a { padding-bottom: .22rem; }
+.footer div { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .85rem; }
+.footer a { padding-block: .28rem; }
+
+.footer .social-link {
+  display: grid;
+  min-width: 2rem;
+  min-height: 2.45rem;
+  place-items: center;
+}
+
+.social-link img { display: block; }
+
+.page-home .footer { padding-block: .8rem 1.05rem; }
 
 @media (max-width: 52rem) {
   :root { --masthead-height: 5.8rem; --anchor-offset: calc(var(--masthead-height) + 4.4rem); }
@@ -403,8 +384,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 @media (max-width: 42rem) {
-  .media-section, .bio { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
-  .media-list { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
-  .media-link { min-height: 4.75rem; }
-  .footer { flex-direction: column; }
+  .cover, .bio { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .cover { padding-block: .8rem 1rem; }
+  .cover-title .portrait { max-height: max(8rem, calc(100svh - 20rem)); }
+  .media-link { min-height: 3.9rem; }
+  .footer { font-size: .79rem; }
+  .footer div { gap: .05rem .45rem; }
+  .page-home .footer { padding-block: .5rem .65rem; }
+}
+
+@media (max-width: 42rem) and (max-height: 38rem) {
+  .cover-title .portrait { max-height: max(7.5rem, calc(100svh - 24.5rem)); }
 }
