@@ -5,7 +5,7 @@ const contentsLinks = new Map(
   [...document.querySelectorAll('.contents a')].map(link => [link.hash.slice(1), link])
 );
 
-const compactContents = matchMedia('(max-width: 48rem)');
+const compactContents = matchMedia('(max-width: 52rem)');
 
 if (contents) {
   contents.open = !compactContents.matches;

@@ -83,9 +83,8 @@ def layout(lang, page, title, main):
         for target, name in LANGUAGES.items()
     )
     sections = [
-        ('poems', l['poems_nav'], href(lang, 'poems')),
-        ('media', l['media'], href(lang) + '#listen'),
-        ('bio', l['about_nav'], href(lang, 'bio')),
+        ('bio', 'Bio', href(lang, 'bio')),
+        ('poems', l['poems'], href(lang, 'poems')),
     ]
     if lang == 'tt':
         sections.append(('translations', l['translations'], href(lang, 'translations')))
@@ -96,13 +95,13 @@ def layout(lang, page, title, main):
     contact_links = ''.join(nav_link(link['url'], link['label']) for link in social)
     contact_links += nav_link('/ayaz/', l['game'])
     description = l['bio'] if page == 'bio' else f"{l['name']}. {l['role']}. {l['poems']}."
-    site_title = f"{l['name']} — {l['poems_nav']}" if page == 'home' else f"{title} — {l['name']}"
+    site_title = f"{l['name']} — {l['role']}" if page == 'home' else f"{title} — {l['name']}"
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f3f0e9">
+<meta name="theme-color" content="#fff">
 <title>{escape(site_title)}</title>
 <meta name="description" content="{escape(description)}">
 <meta property="og:type" content="website">
@@ -144,50 +143,6 @@ def write_page(lang, page, title, main):
     ROUTES.append(SITE['origin'] + path)
 
 
-def portrait_image(lang, css_class, *, priority=False):
-    portrait = SITE['portrait']
-    if not portrait:
-        return ''
-    fetch_priority = ' fetchpriority="high"' if priority else ''
-    return f'''<img class="{css_class}" src="{escape(asset(portrait['file']))}" alt="{escape(LABELS[lang]['name'])}"
-  width="{int(portrait['width'])}" height="{int(portrait['height'])}" decoding="async"{fetch_priority}>'''
-
-
-def edition_links(lang):
-    l = LABELS[lang]
-    types = {'tt': 'originals', 'ru': 'russian', 'en': 'english'}
-    entries = []
-    for target, name in LANGUAGES.items():
-        entries.append(f'''<a href="{href(target, 'poems')}" hreflang="{target}">
-  <span class="edition-copy"><span lang="{target}">{name}</span><small>{escape(l[types[target]])}</small></span>
-  <span class="direction" aria-hidden="true">→</span>
-</a>''')
-    return f'<nav class="editions" aria-label="{escape(l["editions"])}">{"".join(entries)}</nav>'
-
-
-def selected_poems(lang):
-    l = LABELS[lang]
-    work = WORKS[l['excerpt']]
-    version = versions(work, lang)[0]
-    opening = version['text'].split('\n\n', 1)[0]
-    target = href(lang, 'poems') + '#' + work['id']
-    picks = [ident for ident in CONTENT['order'][lang] if ident != work['id']][:3]
-    links = ''.join(f'<li>{nav_link(href(lang, "poems") + "#" + ident, toc_title(versions(WORKS[ident], lang)[0]))}</li>'
-                    for ident in picks)
-    return f'''<section class="selected" aria-labelledby="selected-heading">
-  <div class="selected-index">
-    <h2 id="selected-heading">{escape(l['selected'])}</h2>
-    <ul class="selected-list">{links}</ul>
-    {nav_link(href(lang, 'poems'), l['all_poems'], class_='text-link')}
-  </div>
-  <figure class="selected-quote">
-    <figcaption>{escape_verse(version['title'])}</figcaption>
-    <blockquote>{escape_verse(opening)}</blockquote>
-    {nav_link(target, l['full_poem'], class_='text-link')}
-  </figure>
-</section>'''
-
-
 def media_link(url, kind, title, action, artwork, credit=''):
     return f'''<li><a class="media-link" href="{escape(url)}">
   <span class="media-art" aria-hidden="true">{artwork}</span>
@@ -197,16 +152,9 @@ def media_link(url, kind, title, action, artwork, credit=''):
 </a></li>'''
 
 
-def media_section(lang):
+def featured(lang):
     l = LABELS[lang]
     entries = []
-    for work in CONTENT['works']:
-        if not work.get('audio') or not versions(work, 'tt'):
-            continue
-        target = lang if versions(work, lang) else 'tt'
-        title = toc_title(versions(work, 'tt')[0])
-        entries.append(media_link(href(target, 'poems') + '#' + work['id'], l['recording'],
-                                  title, l['open_recording'], '<span class="media-symbol">“</span>'))
     for key, entry in SITE['featured'].items():
         if not entry or not entry.get('url'):
             continue
@@ -217,8 +165,8 @@ def media_section(lang):
         entries.append(media_link(entry['url'], l[key], entry['title'], action, artwork, entry['credit']))
     if not entries:
         return ''
-    return f'''<section class="media-section" id="listen" aria-labelledby="listen-heading">
-  <h2 id="listen-heading">{escape(l['media'])}</h2>
+    return f'''<section class="media-section" aria-labelledby="featured-heading">
+  <h2 id="featured-heading">{escape(l['featured'])}</h2>
   <ul class="media-list">{"".join(entries)}</ul>
 </section>'''
 
@@ -227,32 +175,29 @@ def home(lang):
     l = LABELS[lang]
     first_name, family_name = l['name'].split(' ', 1)
     return f'''<section class="cover">
-  <div class="cover-copy">
-    <p class="cover-role">{escape(l['role'])}</p>
-    <h1>{escape(first_name)}<br>{escape(family_name)}</h1>
-    <p class="cover-intro">{escape(l['intro'])}</p>
-    <div class="cover-actions">
-      {nav_link(href(lang, 'poems'), l['read'], class_='button button-read')}
-      {nav_link('#listen', l['listen_nav'], class_='button button-listen')}
-    </div>
+  <h1>{escape(first_name)} <span>{escape(family_name)}</span></h1>
+  <div class="cover-caption">
+    <p>{escape(l['role'])}</p>
+    {nav_link(href(lang, 'poems'), l['read'], class_='read-link')}
   </div>
-  {portrait_image(lang, 'cover-image', priority=True)}
 </section>
-{edition_links(lang)}
-{selected_poems(lang)}
-{media_section(lang)}
+{featured(lang)}
 '''
 
 
 def bio(lang):
     l = LABELS[lang]
+    portrait = SITE['portrait']
+    picture = ''
+    if portrait:
+        picture = f'''<img class="portrait" src="{escape(asset(portrait['file']))}" alt="{escape(l['name'])}"
+  width="{int(portrait['width'])}" height="{int(portrait['height'])}" decoding="async">'''
     return f'''<section class="bio">
   <div class="bio-copy">
-    <h1>{escape(l['about'])}</h1>
+    <h1>Bio</h1>
     <p>{escape(l['bio'])}</p>
-    {nav_link(href(lang, 'poems'), l['read'], class_='text-link')}
   </div>
-  {portrait_image(lang, 'portrait')}
+{picture}
 </section>'''
 
 
@@ -352,7 +297,7 @@ def build():
         if set(order) != available or len(order) != len(available):
             raise ValueError(f'Invalid poem order for {lang}')
         write_page(lang, 'home', LABELS[lang]['name'], home(lang))
-        write_page(lang, 'bio', LABELS[lang]['about'], bio(lang))
+        write_page(lang, 'bio', 'Bio', bio(lang))
         write_page(lang, 'poems', LABELS[lang]['poems'], listing(lang))
     write_page('tt', 'translations', LABELS['tt']['translations'], into_tatar())
     sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
