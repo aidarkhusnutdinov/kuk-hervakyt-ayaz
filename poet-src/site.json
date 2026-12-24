@@ -1,6 +1,6 @@
 {
   "origin": "https://ultramilausha.tatar",
-  "portrait": null,
+  "portrait": {"file": "portrait.webp", "width": 1440, "height": 960},
   "email": null,
   "social": [
     {"label": "Telegram", "url": "https://t.me/kahkahalar"},

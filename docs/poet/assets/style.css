@@ -332,7 +332,7 @@ main { flex: 1; }
 
 .bio {
   display: grid;
-  grid-template-columns: 1fr minmax(0, .8fr);
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   align-items: start;
   gap: clamp(2rem, 8vw, 8rem);
   padding-block: clamp(3rem, 9vw, 7rem);
