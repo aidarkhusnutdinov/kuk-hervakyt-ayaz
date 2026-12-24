@@ -142,17 +142,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .cover {
   position: relative;
-  padding-block: clamp(3.35rem, 9.8vw, 8.8rem) clamp(1.5rem, 4vw, 3.65rem);
+  padding-block: clamp(1.5rem, 4.5vw, 3.8rem) clamp(1.5rem, 4vw, 3.65rem);
 }
 
-.cover h1 {
-  font-size: clamp(2.75rem, 9.1vw, 8.05rem);
-  line-height: 1.07;
-  letter-spacing: -.05em;
-  word-spacing: .06em;
+.cover-title {
+  max-width: 41rem;
+  margin-inline: auto;
 }
-
-.cover h1 span { white-space: nowrap; }
 
 .cover-caption {
   display: flex;
@@ -407,8 +403,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 @media (max-width: 42rem) {
-  .cover h1 { font-size: clamp(2.7rem, 11vw, 5.2rem); }
-  .cover h1 span { display: block; }
   .media-section, .bio { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
   .media-list { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
   .media-link { min-height: 4.75rem; }

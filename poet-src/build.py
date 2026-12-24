@@ -171,11 +171,20 @@ def featured(lang):
 </section>'''
 
 
+def portrait_image(lang, *, primary=False):
+    portrait = SITE['portrait']
+    if not portrait:
+        return ''
+    priority = ' fetchpriority="high"' if primary else ''
+    return f'''<img class="portrait" src="{escape(asset(portrait['file']))}" alt="{escape(LABELS[lang]['name'])}"
+  width="{int(portrait['width'])}" height="{int(portrait['height'])}" decoding="async"{priority}>'''
+
+
 def home(lang):
     l = LABELS[lang]
-    first_name, family_name = l['name'].split(' ', 1)
+    heading = portrait_image(lang, primary=True) or escape(l['name'])
     return f'''<section class="cover">
-  <h1>{escape(first_name)} <span>{escape(family_name)}</span></h1>
+  <h1 class="cover-title">{heading}</h1>
   <div class="cover-caption">
     <p>{escape(l['role'])}</p>
     {nav_link(href(lang, 'poems'), l['read'], class_='read-link')}
@@ -187,17 +196,12 @@ def home(lang):
 
 def bio(lang):
     l = LABELS[lang]
-    portrait = SITE['portrait']
-    picture = ''
-    if portrait:
-        picture = f'''<img class="portrait" src="{escape(asset(portrait['file']))}" alt="{escape(l['name'])}"
-  width="{int(portrait['width'])}" height="{int(portrait['height'])}" decoding="async">'''
     return f'''<section class="bio">
   <div class="bio-copy">
     <h1>Bio</h1>
     <p>{escape(l['bio'])}</p>
   </div>
-{picture}
+{portrait_image(lang)}
 </section>'''
 
 
