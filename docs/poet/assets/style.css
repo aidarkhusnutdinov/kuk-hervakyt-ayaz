@@ -84,7 +84,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 .masthead-inner::after, .section-title::after, .contents details::after,
-.cover::after, .media-link::before, .poem + .poem::before, .footer::before {
+.media-link::before, .poem + .poem::before, .footer::before {
   content: "";
   position: absolute;
   inset-inline: 0;
@@ -94,7 +94,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   opacity: .8;
 }
 
-.masthead-inner::after, .section-title::after, .contents details::after, .cover::after { bottom: 0; }
+.masthead-inner::after, .section-title::after, .contents details::after { bottom: 0; }
 .media-link::before, .poem + .poem::before, .footer::before { top: 0; }
 
 .wordmark {
@@ -149,7 +149,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 .cover {
-  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
   align-items: center;
@@ -162,12 +161,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   width: auto;
   max-width: 100%;
   max-height: max(12rem, calc(100svh - 15rem));
-}
-
-.cover::after {
-  inset-inline: -.15rem;
-  height: clamp(8px, 1.3vw, 16px);
-  opacity: 1;
 }
 
 .media-list {
@@ -331,16 +324,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .footer {
   position: relative;
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .15rem 1rem;
+  justify-content: flex-end;
   padding-block: 1.65rem 2rem;
   color: var(--muted);
   font-size: .88rem;
 }
 
-.footer p { font-weight: 650; }
 .footer div { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .85rem; }
 .footer a { padding-block: .28rem; }
 
@@ -388,7 +377,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .cover { padding-block: .8rem 1rem; }
   .cover-title .portrait { max-height: max(8rem, calc(100svh - 20rem)); }
   .media-link { min-height: 3.9rem; }
-  .footer { font-size: .79rem; }
+  .footer { justify-content: flex-start; font-size: .79rem; }
   .footer div { gap: .05rem .45rem; }
   .page-home .footer { padding-block: .5rem .65rem; }
 }

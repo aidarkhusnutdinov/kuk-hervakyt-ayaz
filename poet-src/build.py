@@ -138,8 +138,7 @@ def layout(lang, page, title, main):
 <main id="main" class="frame" tabindex="-1">
 {main}
 </main>
-<footer class="frame footer">
-  <p>{escape(l['contacts'])}</p>
+<footer class="frame footer" aria-label="{escape(l['contacts'])}">
   <div>{contact_links}</div>
 </footer>
 </body>
