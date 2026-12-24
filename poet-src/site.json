@@ -1,0 +1,22 @@
+{
+  "origin": "https://ultramilausha.tatar",
+  "portrait": null,
+  "email": null,
+  "social": [
+    {"label": "Telegram", "url": "https://t.me/kahkahalar"},
+    {"label": "Instagram", "url": "https://www.instagram.com/ultramilausha/"}
+  ],
+  "featured": {
+    "song": {
+      "title": "Күк һәрвакыт аяз",
+      "url": "https://band.link/ayazkuk",
+      "credit": "ultramilausha"
+    },
+    "video": {
+      "title": "Шигырь ялкыны",
+      "url": "https://www.youtube.com/watch?v=s4i3_snNnKg",
+      "poster": "https://i.ytimg.com/vi/s4i3_snNnKg/hqdefault.jpg",
+      "credit": "Ялкын"
+    }
+  }
+}
